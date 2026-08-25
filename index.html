@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工具集合（合并版）</title>
+  <style>
+/* ====== 原工具集合 style.css (inlined) ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+}
+body {
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #f6d365, #a8e6cf, #80d0c7, #a18cd1);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  min-height: 100vh;
+}
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+.main-wrapper {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 16px;
+  gap:24px;
+}
+.sidebar {
+  width: 220px;
+  background: #ffffffee;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding:24px;
+  height: fit-content;
+  border:3px solid #fff;
+  box-shadow: 0 8px 35px rgba(255, 100, 180, 0.25);
+}
+.sidebar-title {
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:20px;
+  text-align:center;
+  color:#444;
+}
+.menu-item {
+  padding:14px 16px;
+  border-radius:14px;
+  cursor:pointer;
+  margin-bottom:10px;
+  transition:0.25s;
+}
+.menu-item:hover { background:#ffe6ef; }
+.menu-item.active {
+  background: linear-gradient(135deg,#f472b6,#ec4899);
+  color:#fff;
+}
+.content {
+  flex:1;
+  background: #ffffffee;
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 8px 35px rgba(255, 100, 180, 0.25);
+  border: 3px solid #fff;
+}
+.page { display: none; }
+.page.show { display:block; }
+.title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 36px;
+  background: linear-gradient(90deg,#ff5e7d,#ffbc42,#4cd964,#00bfff,#b388ff);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.input-card, .output-card { margin-bottom: 26px; }
+h3 {
+  font-size: 17px;
+  color: #333;
+  margin-bottom: 12px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px 20px;
+  border: 2px solid #ffd1e3;
+  border-radius: 18px;
+  font-size: 15px;
+  resize: vertical;
+  line-height: 1.8;
+  background: #fffdfb;
+  transition: 0.3s all;
+}
+textarea:focus {
+  outline: none;
+  border-color: #ff7eb3;
+  box-shadow: 0 0 0 4px rgba(255,126,179,0.2);
+}
+.btn-wrap {
+  display: flex;
+  gap: 16px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+.btn-green { background: linear-gradient(135deg,#2dd4bf,#34d399); }
+.btn-blue  { background: linear-gradient(135deg,#60a5fa,#3b82f6); }
+.btn-pink  { background: linear-gradient(135deg,#f472b6,#ec4899); }
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#countTip {
+  font-size: 14px;
+  color: #888;
+  background: #fef2f7;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.upload-area {
+  display:block;
+  border:3px dashed #ff99c2;
+  border-radius:20px;
+  text-align:center;
+  padding:60px 20px;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:17px;
+  color:#666;
+}
+.upload-area:hover {
+  border-color:#ff5e99;
+  background:#fff0f7;
+}
+.file-list {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+.file-item {
+  background: #fffaf2;
+  border: 2px solid #ffe6ef;
+  border-radius: 20px;
+  padding: 20px;
+  transition: 0.25s ease;
+}
+.file-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(255, 100, 180, 0.15);
+}
+.file-name {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 12px;
+  font-weight: 600;
+  word-break: break-all;
+}
+.file-preview-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.preview-col { flex: 1; text-align: center; }
+.preview-col h4 { font-size: 13px; color: #777; margin-bottom: 8px; }
+.preview-col img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #ffd1e3;
+}
+.file-size-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
+.file-progress {
+  height: 8px;
+  background: #ffd1e3;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.file-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff5e7d, #ffbc42, #4cd964);
+  transition: width 0.3s ease;
+}
+.file-actions { display: flex; gap: 10px; }
+.file-actions .btn { flex: 1; padding: 10px 16px; font-size: 14px; }
+.empty-tip {
+  text-align: center;
+  color: #999;
+  padding: 40px 20px;
+  font-size: 15px;
+}
+.toast {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-25px);
+  background: linear-gradient(135deg,#ff6b9d,#c44569);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 9999;
+  box-shadow: 0 4px 15px rgba(255, 80, 130, 0.3);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+@media(max-width:768px){
+  .main-wrapper{ flex-direction:column; }
+  .sidebar{ width:100%; }
+}
+.tool-desc {
+  color:#666;
+  text-align:center;
+  margin-bottom:24px;
+  font-size:16px;
+}
+.upload-box {
+  border:3px dashed #ff99c2;
+  border-radius:20px;
+  text-align:center;
+  padding:32px 20px;
+  margin-bottom:24px;
+}
+.upload-box p { margin-bottom:14px; color:#666; font-size:17px; }
+.crop-main-view{ display:flex; gap:24px; flex-wrap:wrap; margin-bottom:24px; }
+.crop-editor-wrap{ flex:1; min-width:420px; }
+.crop-container{
+  width:512px;height:512px;
+  position:relative;
+  background:#111;
+  border:2px solid #ddd;
+  border-radius:16px;
+  overflow:hidden;
+}
+#cropPreviewCanvas{ position:absolute; top:0;left:0; cursor:grab; }
+#cropPreviewCanvas:active{ cursor:grabbing; }
+.crop-mask{
+  pointer-events:none;
+  position:absolute;
+  width:100%;height:100%;
+  background:
+    linear-gradient(#0009,#0009) top left,
+    linear-gradient(#0009,#0009) top right,
+    linear-gradient(#0009,#0009) bottom left,
+    linear-gradient(#0009,#0009) bottom right;
+  background-repeat:no-repeat;
+  background-size:
+    calc(50% - 256px) calc(50% - 256px),
+    calc(50% - 256px) calc(50% - 256px),
+    calc(50% - 256px) calc(50% - 256px),
+    calc(50% - 256px) calc(50% - 256px);
+  background-position:top left,top right,bottom left,bottom right;
+}
+.crop-control-bar{ margin-top:16px; display:flex; flex-direction:column; gap:12px; }
+.slider-row{ display:flex; align-items:center; gap:10px; }
+.slider-row input{ flex:1; height:6px; }
+.crop-queue-wrap{ width:320px; }
+.img-queue{
+  max-height:520px;
+  overflow:auto;
+  border:2px solid #ffd1e3;
+  border-radius:16px;
+  padding:10px;
+  margin-top:10px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.queue-item{
+  width:86px;height:86px;
+  border:2px solid transparent;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  background:#eee;
+}
+.queue-item.active{ border-color:#ec4899; }
+.queue-item img{ width:100%; height:100%; object-fit:cover; }
+.crop-result-section { margin-top:30px; }
+.result-grid { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0; }
+.result-card { width:130px; }
+.result-card img { width:100%; border-radius:10px; border:2px solid #ffd1e3; }
+.result-card p { font-size:12px; text-align:center; margin-top:6px; color:#444; word-break:break-all; }
+.input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid #ffd1e3; background: #fffdfb; font-size: 15px; }
+.check-row { display:flex; align-items:center; gap:10px; justify-content:flex-start; margin: 10px 0 0; color:#444; }
+
+/* ===== 新手专区工具：避免样式冲突，统一加前缀 ns- ===== */
+.ns-root, .ns-root * { box-sizing: border-box; }
+
+/* ====== 关键修复：确保新手专区区域永远能点 ====== */
+.ns-root{
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  background:#000;
+  color:#fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+/* 如果你未来加了任何 overlay/mask，用这个兜底避免吃点击 */
+.ns-root .overlay,
+.ns-root .mask,
+.ns-root .backdrop,
+.ns-root canvas + .mask {
+  pointer-events: none !important;
+}
+
+.ns-root .ai-container { width: 1200px; margin: 0 auto; }
+@media (max-width: 767px){
+  .ns-root .ai-container { width: 7rem; }
+}
+.ns-root .ai-section { padding-bottom: 110px; }
+.ns-root .ai-section-title { font-size: 32px; font-weight: 700; color: #FFFFFF; margin-bottom: 24px; }
+.ns-root .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ns-root .ai-card { background: #0E0E0E; border-radius: 16px; padding: 32px; }
+.ns-root .ai-card-s { background: #191919; border-radius: 16px; padding: 32px; border-left: 4px solid #0F5FFE; }
+.ns-root .ai-tag { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 12px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+.ns-root .ai-tag-s { background: #0F5FFE; color: #FFFFFF; font-size: 14px; height: 28px; padding: 0 14px; }
+.ns-root .ai-tag-a { background: rgba(168, 85, 247, 0.15); color: #A855F7; border: 1px solid #A855F7; }
+.ns-root .ai-tag-b { background: rgba(78, 205, 196, 0.15); color: #4ECDC4; border: 1px solid #4ECDC4; }
+.ns-root .ai-tag-c { background: rgba(255, 140, 66, 0.15); color: #FF8C42; border: 1px solid #FF8C42; }
+.ns-root .ai-card-title { font-size: 18px; font-weight: 600; color: #FFFFFF; margin-top: 16px; }
+.ns-root .ai-card-title-s { font-size: 20px; font-weight: 700; color: #FFFFFF; margin-top: 16px; }
+.ns-root .ai-card-desc { font-size: 14px; color: #B2B2B2; margin-top: 8px; }
+.ns-root .ai-card-time { font-size: 12px; color: #808080; margin-top: 12px; white-space: pre-line; }
+.ns-root .ai-url-wrap { margin-top: 16px; padding: 12px 16px; background: #292929; border-radius: 8px; }
+.ns-root .ai-url-label { font-size: 12px; color: #808080; margin-bottom: 4px; }
+.ns-root .ai-url-text { font-size: 12px; color: #B2B2B2; word-break: break-all; user-select: all; -webkit-user-select: all; cursor: text; line-height: 1.6; }
+.ns-root .ai-btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 16px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.2s; border: 0; cursor: pointer; }
+.ns-root .ai-btn:hover { opacity: 0.85; }
+.ns-root .ai-btn-primary { background: #0F5FFE; color: #FFFFFF; }
+.ns-root .ai-btn-outline { background: transparent; border: 1px solid #FFFFFF; color: #FFFFFF; }
+.ns-root .ai-btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #FFFFFF; }
+.ns-root .ai-btn-danger { background: transparent; border: 1px solid #F04848; color: #F04848; }
+.ns-root .ai-card-footer { margin-top: 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ns-root .ai-rating-card { background: #0E0E0E; border-radius: 16px; padding: 32px; margin-top: 24px; }
+.ns-root .ai-rating-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.ns-root .ai-rating-item:last-child { margin-bottom: 0; }
+.ns-root .ai-rating-dot-s { width: 8px; height: 8px; border-radius: 50%; background: #0F5FFE; margin-top: 6px; flex-shrink: 0; }
+.ns-root .ai-rating-dot-a { width: 8px; height: 8px; border-radius: 50%; background: #A855F7; margin-top: 6px; flex-shrink: 0; }
+.ns-root .ai-rating-dot-b { width: 8px; height: 8px; border-radius: 50%; background: #4ECDC4; margin-top: 6px; flex-shrink: 0; }
+.ns-root .ai-rating-dot-c { width: 8px; height: 8px; border-radius: 50%; background: #FF8C42; margin-top: 6px; flex-shrink: 0; }
+.ns-root .ai-rating-label { font-size: 14px; color: #FFFFFF; }
+.ns-root .ai-rating-label span { color: #B2B2B2; }
+.ns-root .ai-rating-note { font-size: 12px; color: #808080; margin-top: 16px; padding-top: 16px; border-top: 1px solid #333333; }
+.ns-root .chbar {
+  background: #0B0B0B;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ns-root .chbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ns-root .chbar-title { font-size: 14px; font-weight: 700; color: #FFFFFF; }
+.ns-root .chbar input[type="text"]{
+  width: 360px;
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+}
+.ns-root .chbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ns-root .chbar-note { font-size: 12px; color: #808080; }
+.ns-root .editor-card {
+  background: #0B0B0B;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 20px;
+}
+.ns-root .editor-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.ns-root .editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ns-root .editor-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.ns-root .field { display: flex; flex-direction: column; gap: 6px; }
+.ns-root label { font-size: 12px; color: #B2B2B2; }
+.ns-root input[type="text"], .ns-root input[type="url"], .ns-root textarea, .ns-root select {
+  width: 100%;
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+.ns-root select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.65) 50%),
+    linear-gradient(135deg, rgba(255,255,255,0.65) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 3px),
+    calc(100% - 12px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.ns-root textarea { min-height: 90px; resize: vertical; }
+.ns-root .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; justify-content: space-between; }
+.ns-root .toolbar-left, .ns-root .toolbar-right { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ns-root .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 12px;
+  color: #B2B2B2;
+}
+.ns-root .editor-split { display: grid; grid-template-columns: 420px 1fr; gap: 18px; align-items: start; }
+.ns-root .list { display: flex; flex-direction: column; gap: 10px; }
+.ns-root .list-item {
+  padding: 12px;
+  border-radius: 14px;
+  background: #0E0E0E;
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+}
+.ns-root .list-item:hover { background: #121212; }
+.ns-root .list-item.active {
+  border-color: rgba(15,95,254,0.8);
+  box-shadow: 0 0 0 2px rgba(15,95,254,0.18) inset;
+}
+.ns-root .list-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ns-root .list-title { font-size: 13px; font-weight: 700; color: #FFFFFF; }
+.ns-root .list-sub { font-size: 12px; color: #808080; margin-top: 4px; }
+.ns-root .hr { height: 1px; background: rgba(255,255,255,0.10); margin: 12px 0; }
+
+@media (max-width: 767px) {
+  .ns-root .ai-section { padding-bottom: 1.4rem; }
+  .ns-root .ai-section-title { font-size: 0.44rem; margin-bottom: 0.48rem; }
+  .ns-root .ai-grid { grid-template-columns: 1fr; gap: 0.32rem; }
+  .ns-root .ai-card { padding: 0.48rem; border-radius: 0.32rem; }
+  .ns-root .ai-card-s { padding: 0.48rem; border-radius: 0.32rem; }
+  .ns-root .ai-tag { font-size: 0.22rem; height: 0.44rem; padding: 0 0.2rem; }
+  .ns-root .ai-tag-s { font-size: 0.26rem; height: 0.5rem; padding: 0 0.24rem; }
+  .ns-root .ai-card-title { font-size: 0.32rem; margin-top: 0.24rem; }
+  .ns-root .ai-card-title-s { font-size: 0.36rem; margin-top: 0.24rem; }
+  .ns-root .ai-card-desc { font-size: 0.26rem; margin-top: 0.16rem; }
+  .ns-root .ai-card-time { font-size: 0.22rem; margin-top: 0.2rem; }
+  .ns-root .ai-url-wrap { margin-top: 0.24rem; padding: 0.2rem 0.24rem; border-radius: 0.16rem; }
+  .ns-root .ai-url-label { font-size: 0.22rem; margin-bottom: 0.08rem; }
+  .ns-root .ai-url-text { font-size: 0.22rem; }
+  .ns-root .ai-btn { height: 0.72rem; padding: 0 0.32rem; font-size: 0.26rem; }
+  .ns-root .ai-card-footer { margin-top: 0.32rem; }
+  .ns-root .ai-rating-card { padding: 0.48rem; border-radius: 0.32rem; margin-top: 0.32rem; }
+  .ns-root .ai-rating-item { gap: 0.2rem; margin-bottom: 0.24rem; }
+  .ns-root .ai-rating-dot-s, .ns-root .ai-rating-dot-a, .ns-root .ai-rating-dot-b, .ns-root .ai-rating-dot-c { width: 0.16rem; height: 0.16rem; margin-top: 0.1rem; }
+  .ns-root .ai-rating-label { font-size: 0.26rem; }
+  .ns-root .ai-rating-note { font-size: 0.22rem; margin-top: 0.24rem; padding-top: 0.24rem; }
+  .ns-root .editor-split { grid-template-columns: 1fr; }
+  .ns-root .editor-grid, .ns-root .editor-grid-3 { grid-template-columns: 1fr; }
+  .ns-root .chbar input[type="text"] { width: 100%; }
+}
+  </style>
+</head>
+
+<body>
+  <div class="toast" id="toast">提示</div>
+
+  <div class="main-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-title">🧰 工具列表</div>
+      <div class="menu-item active" data-page="page-uid">🌈 UID逗号拼接</div>
+      <div class="menu-item" data-page="page-compress">🖼️ 图片压缩工具</div>
+      <div class="menu-item" data-page="page-crop">✂️ 图片裁剪（适配积分活动）</div>
+      <div class="menu-item" data-page="page-link">🔗 批量渠道链接生成器</div>
+      <div class="menu-item" data-page="page-newuser">🧩 活动指引更新工具</div>
+    </aside>
+
+    <main class="content">
+      <!-- UID -->
+      <section class="page page-uid show">
+        <div class="title">🌈 UID逗号拼接工具</div>
+        <div class="input-card">
+          <h3>📥 粘贴多行UID（一行一个）</h3>
+          <textarea id="originText" placeholder="一行一个UID，粘贴到这里..."></textarea>
+        </div>
+        <div class="btn-wrap">
+          <button class="btn btn-green" id="splitBtn">✨ 一键拼接</button>
+          <button class="btn btn-blue" id="copyBtn">📋 复制结果</button>
+          <button class="btn btn-pink" id="clearBtn">🗑️ 清空全部</button>
+        </div>
+        <div class="output-card">
+          <div class="result-header">
+            <h3>📤 拼接完成内容</h3>
+            <div id="countTip">UID总数：0</div>
+          </div>
+          <textarea id="resultText" placeholder="结果会显示在这里..." readonly></textarea>
+        </div>
+      </section>
+
+      <!-- Compress -->
+      <section class="page page-compress">
+        <div class="title">🖼️ 批量图片压缩工具（≤140KB）</div>
+        <label class="upload-area" id="dropArea" for="imgFile">点击选择图片 / 拖拽多张图片到此处上传</label>
+        <input id="imgFile" type="file" accept="image/*" multiple style="display:none;">
+        <div class="btn-wrap">
+          <button class="btn btn-green" id="compressAllBtn">🚀 全部压缩</button>
+          <button class="btn btn-blue" id="batchDownloadBtn">📦 批量打包下载</button>
+          <button class="btn btn-pink" id="clearAllBtn">🗑️ 清空列表</button>
+        </div>
+        <div class="file-list" id="fileList"></div>
+      </section>
+
+      <!-- Crop -->
+      <section class="page page-crop">
+        <div class="title">✂️ 图片裁剪（1024×1024 积分头像）</div>
+        <p class="tool-desc">批量上传图片，拖拽移动、缩放构图，统一输出1024×1024正方形，支持批量ZIP下载、一键清空裁剪结果</p>
+        <div class="upload-box" id="cropDropArea">
+          <p>点击选择图片 / 拖拽多张图片到此处</p>
+          <label class="btn btn-blue" for="cropFileInput">选择图片</label>
+          <input id="cropFileInput" type="file" accept="image/*" multiple style="display:none;">
+        </div>
+
+        <div class="crop-main-view">
+          <div class="crop-editor-wrap">
+            <div class="crop-container">
+              <canvas id="cropPreviewCanvas" width="1024" height="1024"></canvas>
+              <div class="crop-mask"></div>
+            </div>
+            <div class="crop-control-bar">
+              <div class="slider-row">
+                <span style="color:#444; font-weight:600;">缩放：</span>
+                <input id="cropScaleRange" type="range" min="0.05" max="4" step="0.01" value="1">
+              </div>
+              <div class="btn-wrap" style="margin: 8px 0 0; justify-content:flex-start;">
+                <button class="btn btn-green" id="cutCurrentBtn">裁剪当前图</button>
+                <button class="btn btn-pink" id="clearCropEditor">清空编辑器</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="crop-queue-wrap">
+            <h3>### 待裁剪列表 <span id="cropQueueCount">0</span> 张</h3>
+            <div class="img-queue" id="cropImgQueue"></div>
+          </div>
+        </div>
+
+        <div class="crop-result-section">
+          <h3>### 裁剪结果（1024×1024）</h3>
+          <div class="btn-wrap" style="justify-content:flex-start;">
+            <button class="btn btn-pink" id="clearCropResults">清空裁剪结果</button>
+            <button class="btn btn-blue" id="downloadAllCrop">打包全部结果下载ZIP</button>
+          </div>
+          <div class="result-grid" id="cropResultGrid"></div>
+        </div>
+      </section>
+
+      <!-- Link Generator -->
+      <section class="page page-link">
+        <div class="title">🔗 批量渠道链接生成器</div>
+        <p class="tool-desc">输入活动基础链接，批量粘贴多行CH码，一键批量生成推广链接；可选追加 &amp;ref= 空参数</p>
+
+        <div class="input-card">
+          <h3>### 🔗 活动原始链接</h3>
+          <input class="input" id="baseUrl" placeholder="例如：https://bingx.com/zh-cn/activity/xxx">
+        </div>
+
+        <div class="input-card">
+          <h3>### 🎫 批量CH渠道码（一行一个）</h3>
+          <textarea id="chCodeList" placeholder="一行一个CH码，例如：newuserpage"></textarea>
+          <div class="check-row">
+            <input type="checkbox" id="addRef">
+            <label for="addRef">是否追加 &amp;ref= 空参数</label>
+          </div>
+        </div>
+
+        <div class="btn-wrap">
+          <button class="btn btn-green" id="genLinkBtn">✨ 批量生成链接</button>
+          <button class="btn btn-blue" id="copyLinkBtn">📋 复制全部结果</button>
+          <button class="btn btn-pink" id="clearLinkBtn">🗑️ 清空输入</button>
+        </div>
+
+        <div class="output-card">
+          <h3>### 📤 生成后的渠道链接列表</h3>
+          <textarea id="finalLink" placeholder="生成结果会显示在这里..." readonly></textarea>
+        </div>
+      </section>
+
+      <!-- Newbie (embedded tool) -->
+      <section class="page page-newuser">
+        <div class="ns-root" id="nsRoot">
+          <!-- 编辑器（后台） -->
+          <section class="ai-section editor-wrap">
+            <div class="ai-container">
+              <h2 class="ai-section-title">活动管理（可编辑）</h2>
+
+              <div class="editor-split">
+                <div class="editor-card">
+                  <div class="editor-title">活动列表</div>
+
+                  <div class="editor-grid">
+                    <div class="field">
+                      <label for="ns_search">搜索（标题/描述/网址）</label>
+                      <input id="ns_search" type="text" placeholder="例如：BTC、福利中心、bingx.com...">
+                    </div>
+                    <div class="field">
+                      <label for="ns_filterCategory">分类</label>
+                      <select id="ns_filterCategory">
+                        <option value="all">全部</option>
+                        <option value="newbie">新手专区</option>
+                        <option value="allUsers">新老用户均可参加</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="editor-grid" style="margin-top:12px;">
+                    <div class="field">
+                      <label for="ns_sortBy">排序</label>
+                      <select id="ns_sortBy">
+                        <option value="rankThenTitle">等级（S→C）+ 标题</option>
+                        <option value="title">标题（A→Z）</option>
+                        <option value="time">活动时间（文字排序）</option>
+                        <option value="categoryThenRank">分类 + 等级</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>&nbsp;</label>
+                      <button class="ai-btn ai-btn-primary" id="ns_btnAdd" type="button">+ 新增活动</button>
+                    </div>
+                  </div>
+
+                  <div class="hr"></div>
+                  <div class="list" id="ns_activityList"></div>
+
+                  <div class="hr"></div>
+                  <div class="toolbar">
+                    <div class="toolbar-left">
+                      <span class="pill" id="ns_countPill">共 0 条</span>
+                      <button class="ai-btn ai-btn-ghost" id="ns_btnReset" type="button">重置为默认数据</button>
+                    </div>
+                    <div class="toolbar-right">
+                      <button class="ai-btn ai-btn-outline" id="ns_btnExportHtml" type="button">导出 HTML</button>
+                      <button class="ai-btn ai-btn-outline" id="ns_btnCopyHtml" type="button">复制 HTML 代码</button>
+                    </div>
+                  </div>
+
+                  <p class="ai-note" style="margin-top:10px;">
+                  </p>
+                </div>
+
+                <div class="editor-card">
+                  <div class="editor-title">编辑活动</div>
+
+                  <div class="editor-grid-3">
+                    <div class="field">
+                      <label for="ns_category">分类</label>
+                      <select id="ns_category">
+                        <option value="newbie">新手专区</option>
+                        <option value="allUsers">新老用户均可参加</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="ns_rank">活动等级</label>
+                      <select id="ns_rank">
+                        <option value="S">S 级（主推）</option>
+                        <option value="A">A 级（高价值）</option>
+                        <option value="B">B 级（常规）</option>
+                        <option value="C">C 级（基础）</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="ns_btnStyle">按钮样式</label>
+                      <select id="ns_btnStyle">
+                        <option value="primary">主色（Primary）</option>
+                        <option value="outline">描边（Outline）</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="editor-grid" style="margin-top:12px;">
+                    <div class="field">
+                      <label for="ns_title">标题</label>
+                      <input id="ns_title" type="text" placeholder="例如：BTC 行情正热...">
+                    </div>
+                    <div class="field">
+                      <label for="ns_time">活动时间</label>
+                      <input id="ns_time" type="text" placeholder="例如：2026 年 8 月 20 日...">
+                    </div>
+                  </div>
+
+                  <div class="field" style="margin-top:12px;">
+                    <label for="ns_desc">描述（可留空）</label>
+                    <textarea id="ns_desc" placeholder="例如：完成任务领取奖励..."></textarea>
+                  </div>
+
+                  <div class="editor-grid" style="margin-top:12px;">
+                    <div class="field">
+                      <label for="ns_url">活动网址（建议填写不带 ch/ref 的原始链接）</label>
+                      <input id="ns_url" type="url" placeholder="https://...">
+                    </div>
+                    <div class="field">
+                      <label>拼接规则</label>
+                      <div class="ai-note" style="padding:10px 12px; border:1px solid rgba(255,255,255,0.12); border-radius:12px; background:#111;">
+                        页面会自动拼接：<span class="ai-accent">?ch=你设置的 ch</span>，并自动再加：<span class="ai-accent">&amp;ref=</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="toolbar" style="margin-top:14px;">
+                    <div class="toolbar-left">
+                      <button class="ai-btn ai-btn-primary" id="ns_btnSave" type="button">保存/更新</button>
+                      <button class="ai-btn ai-btn-ghost" id="ns_btnDuplicate" type="button">复制一条</button>
+                    </div>
+                    <div class="toolbar-right">
+                      <button class="ai-btn ai-btn-danger" id="ns_btnDelete" type="button">删除</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 展示页面区域：CH（给用户用） -->
+          <section class="ai-section" style="padding-bottom: 36px;">
+            <div class="ai-container">
+              <div class="chbar">
+                <div class="chbar-left">
+                  <div class="chbar-title">渠道码 CH（用户可用）</div>
+                  <input id="ns_userChInput" type="text" placeholder="输入 ch，例如：newuserpage">
+                  <button class="ai-btn ai-btn-primary" id="ns_btnUserApplyCh" type="button">应用到所有活动</button>
+                  <button class="ai-btn ai-btn-ghost" id="ns_btnUserResetCh" type="button">恢复默认</button>
+                </div>
+                <div class="chbar-right">
+                  <div class="chbar-note" id="ns_userChStatus">当前 ch：newuserpage</div>
+                </div>
+              </div>
+              <p class="ai-note">
+                规则：最终链接会自动拼接为：<span class="ai-accent">原始链接 + ?ch=CH + &amp;ref=</span>（若原始链接已有参数，则用 <span class="ai-accent">&amp;ch=CH</span>）。
+              </p>
+            </div>
+          </section>
+
+          <section class="ai-section">
+            <div class="ai-container">
+              <h2 class="ai-section-title">新手专区</h2>
+              <div class="ai-grid" id="ns_gridNewbie"></div>
+            </div>
+          </section>
+
+          <section class="ai-section">
+            <div class="ai-container">
+              <h2 class="ai-section-title">新老用户均可参加</h2>
+              <div class="ai-grid" id="ns_gridAllUsers"></div>
+            </div>
+          </section>
+
+          <section class="ai-section">
+            <div class="ai-container">
+              <h2 class="ai-section-title">分级说明</h2>
+              <div class="ai-rating-card">
+                <div class="ai-rating-item">
+                  <div class="ai-rating-dot-s"></div>
+                  <p class="ai-rating-label"><strong style="color:#0F5FFE;">S级</strong> <span>— 平台主推活动，奖励丰厚，强烈推荐参加</span></p>
+                </div>
+                <div class="ai-rating-item">
+                  <div class="ai-rating-dot-a"></div>
+                  <p class="ai-rating-label"><strong style="color:#A855F7;">A级</strong> <span>— 高价值活动，奖励可观，建议参加</span></p>
+                </div>
+                <div class="ai-rating-item">
+                  <div class="ai-rating-dot-b"></div>
+                  <p class="ai-rating-label"><strong style="color:#4ECDC4;">B级</strong> <span>— 常规福利活动，适合日常参与</span></p>
+                </div>
+                <div class="ai-rating-item">
+                  <div class="ai-rating-dot-c"></div>
+                  <p class="ai-rating-label"><strong style="color:#FF8C42;">C级</strong> <span>— 基础活动，门槛低易参与</span></p>
+                </div>
+                <p class="ai-rating-note">*活动分级仅供参考，实际奖励以活动页面说明为准。</p>
+                <p class="ai-rating-note">*部分活动可能因活动类型冲突而互斥，请留意弹窗提示。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script>
+/* ====== 原工具集合 script.js (inlined) ====== */
+const toast = document.getElementById('toast');
+const MAX_SIZE = 140 * 1024; // 140KB
+const MAX_CANVAS_PX = 2500; // 图片长边最大限制，防止超大图卡死
+
+function showToast(text) {
+  toast.innerText = text;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+// ========= 左侧菜单切换 =========
+const menuItems = document.querySelectorAll('.menu-item');
+const pages = document.querySelectorAll('.page');
+menuItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const targetPage = item.dataset.page;
+    menuItems.forEach(m => m.classList.remove('active'));
+    item.classList.add('active');
+    pages.forEach(p => p.classList.toggle('show', p.classList.contains(targetPage)));
+  });
+});
+
+// ========= UID 拼接工具 =========
+const originText = document.getElementById('originText');
+const resultText = document.getElementById('resultText');
+const splitBtn = document.getElementById('splitBtn');
+const copyBtn = document.getElementById('copyBtn');
+const clearBtn = document.getElementById('clearBtn');
+const countTip = document.getElementById('countTip');
+
+function convertUid() {
+  const rawText = originText.value;
+  if (!rawText.trim()) { showToast('请输入需要转换的 UID'); return; }
+  let arr = rawText.split(/\r?\n/).map(item => item.trim()).filter(item => item);
+  resultText.value = arr.join(', ');
+  countTip.textContent = `UID总数：${arr.length}`;
+}
+splitBtn.onclick = convertUid;
+
+copyBtn.onclick = async () => {
+  if (!resultText.value) { showToast('暂无内容可以复制'); return; }
+  try {
+    await navigator.clipboard.writeText(resultText.value);
+    showToast('✅ 复制成功');
+  } catch {
+    showToast('复制失败，请手动复制');
+  }
+};
+
+clearBtn.onclick = () => {
+  originText.value = '';
+  resultText.value = '';
+  countTip.textContent = 'UID 总数：0';
+  showToast('已清空全部内容');
+};
+
+// ========= 批量图片压缩工具 =========
+const imgFile = document.getElementById('imgFile');
+const dropArea = document.getElementById('dropArea');
+const fileList = document.getElementById('fileList');
+const compressAllBtn = document.getElementById('compressAllBtn');
+const clearAllBtn = document.getElementById('clearAllBtn');
+const batchDownloadBtn = document.getElementById('batchDownloadBtn');
+
+let imageQueue = [];
+let compressedResults = [];
+let isBatchRunning = false;
+let isPacking = false;
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + ' B';
+  return (bytes / 1024).toFixed(2) + ' KB';
+}
+function generateFileName(originalName) {
+  const ext = originalName.split('.').pop();
+  const base = originalName.replace('.' + ext, '');
+  return `${base}_compressed.${ext === 'png' ? 'png' : 'jpg'}`;
+}
+async function compressImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+      const img = new Image();
+      img.src = e.target.result;
+      img.onload = function () {
+        let width = img.width;
+        let height = img.height;
+
+        if (width > MAX_CANVAS_PX || height > MAX_CANVAS_PX) {
+          const scale = MAX_CANVAS_PX / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = width;
+        canvas.height = height;
+        ctx.drawImage(img, 0, 0, width, height);
+
+        let minQ = 0.05;
+        let maxQ = 0.95;
+        let bestBlob = null;
+        let loop = 0;
+        const maxLoop = 18;
+
+        function tryCompress(quality) {
+          canvas.toBlob((blob) => {
+            loop++;
+            if (!blob) { resolve(null); return; }
+            bestBlob = blob;
+
+            if (blob.size <= MAX_SIZE || loop >= maxLoop) { resolve(bestBlob); return; }
+            if (blob.size > MAX_SIZE) maxQ = quality;
+            else minQ = quality;
+
+            const nextQ = (minQ + maxQ) / 2;
+            tryCompress(nextQ);
+          }, 'image/jpeg', quality);
+        }
+        tryCompress(0.85);
+      };
+    };
+  });
+}
+
+function renderFileList() {
+  if (imageQueue.length === 0) {
+    fileList.innerHTML = `<div class="empty-tip">暂无图片，请上传图片</div>`;
+    return;
+  }
+  fileList.innerHTML = '';
+  imageQueue.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = 'file-item';
+    div.dataset.index = index;
+    div.innerHTML = `
+      <div class="file-name">${item.name}</div>
+      <div class="file-preview-row">
+        <div class="preview-col">
+          <h4>原图</h4>
+          <img src="${item.originUrl}" alt="原图">
+        </div>
+        <div class="preview-col">
+          <h4>压缩后</h4>
+          <img class="preview-output" src="" alt="压缩后">
+        </div>
+      </div>
+      <div class="file-size-row">
+        <span>原图：${formatSize(item.size)}</span>
+        <span class="size-text">等待压缩</span>
+      </div>
+      <div class="file-progress"><div class="file-progress-bar"></div></div>
+      <div class="file-actions">
+        <button class="btn btn-green action-compress" type="button">压缩</button>
+        <button class="btn btn-blue action-download" type="button">下载</button>
+        <button class="btn btn-pink action-delete" type="button">删除</button>
+      </div>
+    `;
+    fileList.appendChild(div);
+  });
+}
+
+fileList.addEventListener('click', async function (e) {
+  const itemDom = e.target.closest('.file-item');
+  if (!itemDom) return;
+  const idx = Number(itemDom.dataset.index);
+  const progressBar = itemDom.querySelector('.file-progress-bar');
+  const sizeText = itemDom.querySelector('.size-text');
+  const previewOutput = itemDom.querySelector('.preview-output');
+  if (!progressBar || !sizeText || !previewOutput) return;
+
+  if (e.target.classList.contains('action-compress')) {
+    progressBar.style.width = "20%";
+    sizeText.textContent = "压缩中...";
+    const blob = await compressImage(imageQueue[idx].file);
+    if (!blob) {
+      sizeText.textContent = "压缩失败";
+      progressBar.style.width = "0%";
+      showToast("压缩失败");
+      return;
+    }
+    progressBar.style.width = "100%";
+    const url = URL.createObjectURL(blob);
+    previewOutput.src = url;
+    sizeText.textContent = `压缩后：${formatSize(blob.size)}`;
+    compressedResults[idx] = { blob, url, name: generateFileName(imageQueue[idx].name) };
+    showToast(`${imageQueue[idx].name} 压缩完成`);
+  }
+
+  if (e.target.classList.contains('action-download')) {
+    const res = compressedResults[idx];
+    if (!res) { showToast("请先压缩图片"); return; }
+    const a = document.createElement('a');
+    a.href = res.url;
+    a.download = res.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  if (e.target.classList.contains('action-delete')) {
+    imageQueue.splice(idx, 1);
+    compressedResults.splice(idx, 1);
+    renderFileList();
+    showToast("已删除");
+  }
+});
+
+async function compressAll() {
+  if (imageQueue.length === 0) { showToast('请先上传图片'); return; }
+  if (isBatchRunning) { showToast('正在批量压缩，请等待完成！'); return; }
+
+  isBatchRunning = true;
+  compressAllBtn.disabled = true;
+  showToast('开始批量压缩...');
+
+  try {
+    for (let i = 0; i < imageQueue.length; i++) {
+      const itemDom = document.querySelector(`.file-item[data-index="${i}"]`);
+      if (!itemDom) continue;
+      const progressBar = itemDom.querySelector('.file-progress-bar');
+      const sizeText = itemDom.querySelector('.size-text');
+      const previewOutput = itemDom.querySelector('.preview-output');
+      if (!progressBar || !sizeText || !previewOutput) continue;
+
+      progressBar.style.width = "20%";
+      sizeText.textContent = "压缩中...";
+      const blob = await compressImage(imageQueue[i].file);
+      if (!blob) {
+        sizeText.textContent = "压缩失败";
+        progressBar.style.width = "0%";
+        continue;
+      }
+      progressBar.style.width = "100%";
+      const url = URL.createObjectURL(blob);
+      previewOutput.src = url;
+      sizeText.textContent = `压缩后：${formatSize(blob.size)}`;
+      compressedResults[i] = { blob, url, name: generateFileName(imageQueue[i].name) };
+    }
+    showToast('全部压缩任务完成！');
+  } catch (err) {
+    showToast('批量压缩异常');
+    console.error(err);
+  } finally {
+    isBatchRunning = false;
+    compressAllBtn.disabled = false;
+  }
+}
+compressAllBtn.onclick = compressAll;
+
+async function batchDownloadImages() {
+  const validFiles = compressedResults.filter(item => item !== null);
+  if (validFiles.length <= 0) { showToast('没有可打包的图片，请先完成图片压缩！'); return; }
+  if (isPacking) { showToast('正在打包，请稍候...'); return; }
+
+  isPacking = true;
+  batchDownloadBtn.disabled = true;
+  showToast(`开始打包，共${validFiles.length}张图片...`);
+
+  try {
+    const zip = new JSZip();
+    validFiles.forEach(fileInfo => zip.file(fileInfo.name, fileInfo.blob));
+    const zipBlob = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = `压缩图片合集_${new Date().getTime()}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('✅ 打包下载成功！');
+  } catch (err) {
+    console.error(err);
+    showToast('打包失败！');
+  } finally {
+    isPacking = false;
+    batchDownloadBtn.disabled = false;
+  }
+}
+batchDownloadBtn.onclick = batchDownloadImages;
+
+function clearAll() {
+  imageQueue = [];
+  compressedResults = [];
+  imgFile.value = '';
+  renderFileList();
+  showToast('已清空全部图片');
+}
+clearAllBtn.onclick = clearAll;
+
+function handleFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) { showToast('请上传图片文件'); continue; }
+    const originUrl = URL.createObjectURL(file);
+    imageQueue.push({ name: file.name, file, size: file.size, originUrl });
+    compressedResults.push(null);
+  }
+  renderFileList();
+  showToast(`已选择 ${files.length} 张图片`);
+}
+imgFile.addEventListener('change', (e) => { if (e.target.files.length > 0) handleFiles(e.target.files); });
+dropArea.addEventListener('dragover', (e) => e.preventDefault());
+dropArea.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files); });
+
+// ===================== 图片裁剪 1024x1024 工具逻辑 =====================
+const CROP_SIZE = 1024;
+const cropDropArea = document.getElementById('cropDropArea');
+const cropFileInput = document.getElementById('cropFileInput');
+const cropCanvas = document.getElementById('cropPreviewCanvas');
+const cropCtx = cropCanvas.getContext('2d');
+const cropScaleRange = document.getElementById('cropScaleRange');
+const cutCurrentBtn = document.getElementById('cutCurrentBtn');
+const clearCropEditor = document.getElementById('clearCropEditor');
+const cropImgQueue = document.getElementById('cropImgQueue');
+const cropQueueCount = document.getElementById('cropQueueCount');
+const cropResultGrid = document.getElementById('cropResultGrid');
+const downloadAllCrop = document.getElementById('downloadAllCrop');
+const clearCropResults = document.getElementById('clearCropResults');
+
+cropCanvas.width = CROP_SIZE;
+cropCanvas.height = CROP_SIZE;
+
+let cropImageQueue = [];
+let currentIndex = -1;
+let cropResults = [];
+let sourceImg = null;
+let scale = 1;
+let offsetX = 0;
+let offsetY = 0;
+let dragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+
+function renderCanvas() {
+  if (!sourceImg) return;
+  cropCtx.clearRect(0, 0, CROP_SIZE, CROP_SIZE);
+  cropCtx.save();
+  cropCtx.translate(offsetX, offsetY);
+  cropCtx.scale(scale, scale);
+  cropCtx.drawImage(sourceImg, 0, 0);
+  cropCtx.restore();
+}
+function openImage(index) {
+  if (index < 0 || index >= cropImageQueue.length) return;
+  currentIndex = index;
+  const item = cropImageQueue[index];
+  sourceImg = item.img;
+  const initScale = Math.max(CROP_SIZE / sourceImg.width, CROP_SIZE / sourceImg.height);
+  scale = initScale;
+  cropScaleRange.value = scale;
+  offsetX = (CROP_SIZE - sourceImg.width * scale) / 2;
+  offsetY = (CROP_SIZE - sourceImg.height * scale) / 2;
+  renderCanvas();
+  renderQueue();
+}
+function renderQueue() {
+  cropImgQueue.innerHTML = '';
+  cropQueueCount.textContent = cropImageQueue.length;
+  cropImageQueue.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'queue-item' + (i === currentIndex ? ' active' : '');
+    div.innerHTML = `<img src="${item.url}">`;
+    div.onclick = () => openImage(i);
+    cropImgQueue.appendChild(div);
+  });
+}
+function enqueueFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.src = e.target.result;
+      img.onload = () => {
+        cropImageQueue.push({ file, url: e.target.result, img });
+        renderQueue();
+        if (currentIndex === -1) openImage(0);
+      };
+    };
+    reader.readAsDataURL(file);
+  }
+}
+cropScaleRange.addEventListener('input', () => { scale = Number(cropScaleRange.value); renderCanvas(); });
+cropCanvas.addEventListener('mousedown', e => { dragging = true; dragStartX = e.clientX - offsetX; dragStartY = e.clientY - offsetY; });
+window.addEventListener('mousemove', e => { if (!dragging) return; offsetX = e.clientX - dragStartX; offsetY = e.clientY - dragStartY; renderCanvas(); });
+window.addEventListener('mouseup', () => dragging = false);
+
+cutCurrentBtn.addEventListener('click', async () => {
+  if (!sourceImg) { showToast('请先选择一张图片'); return; }
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = CROP_SIZE;
+  outCanvas.height = CROP_SIZE;
+  const octx = outCanvas.getContext('2d');
+  octx.save();
+  octx.translate(offsetX, offsetY);
+  octx.scale(scale, scale);
+  octx.drawImage(sourceImg, 0, 0);
+  octx.restore();
+  const blob = await new Promise(res => outCanvas.toBlob(res, 'image/jpeg', 0.9));
+  const url = URL.createObjectURL(blob);
+  const originName = cropImageQueue[currentIndex].file.name.replace(/\.\w+$/, '');
+  const saveName = `${originName}_1024.jpg`;
+  cropResults.push({ blob, url, name: saveName });
+  renderResult();
+  showToast('裁剪完成');
+});
+
+function renderResult() {
+  cropResultGrid.innerHTML = '';
+  cropResults.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML = `<img src="${item.url}"><p>${item.name}</p>`;
+    cropResultGrid.appendChild(card);
+  });
+}
+
+clearCropEditor.onclick = () => {
+  sourceImg = null;
+  currentIndex = -1;
+  cropCtx.clearRect(0, 0, CROP_SIZE, CROP_SIZE);
+  renderQueue();
+};
+clearCropResults.onclick = () => { cropResults = []; renderResult(); showToast('已清空裁剪结果'); };
+downloadAllCrop.onclick = async () => {
+  if (cropResults.length === 0) { showToast('暂无裁剪结果'); return; }
+  const zip = new JSZip();
+  cropResults.forEach(r => zip.file(r.name, r.blob));
+  const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+  const a = document.createElement('a');
+  const zipUrl = URL.createObjectURL(zipBlob);
+  a.href = zipUrl;
+  a.download = '1024*1024 裁剪合集.zip';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(zipUrl);
+  showToast('打包下载成功');
+};
+cropFileInput.addEventListener('change', e => enqueueFiles(e.target.files));
+cropDropArea.addEventListener('dragover', e => e.preventDefault());
+cropDropArea.addEventListener('drop', e => { e.preventDefault(); enqueueFiles(e.dataTransfer.files); });
+
+// ===================== 🔗 批量渠道链接生成器 =====================
+const baseUrlInput = document.getElementById('baseUrl');
+const chCodeListInput = document.getElementById('chCodeList');
+const addRefCheck = document.getElementById('addRef');
+const finalLinkOutput = document.getElementById('finalLink');
+const genLinkBtn = document.getElementById('genLinkBtn');
+const copyLinkBtn = document.getElementById('copyLinkBtn');
+const clearLinkBtn = document.getElementById('clearLinkBtn');
+
+genLinkBtn.onclick = function () {
+  const base = baseUrlInput.value.trim();
+  const chRaw = chCodeListInput.value.trim();
+  if (!base) { showToast('请填写活动原始链接'); return; }
+  if (!chRaw) { showToast('请粘贴CH渠道码（一行一个）'); return; }
+  const chArr = chRaw.split(/\r?\n/).map(s => s.trim()).filter(s => s);
+  const useRef = addRefCheck.checked;
+  const outputArr = [];
+  chArr.forEach(ch => {
+    const sep = base.includes('?') ? '&' : '?';
+    const link = useRef
+      ? `${base}${sep}ch=${encodeURIComponent(ch)}&ref=`
+      : `${base}${sep}ch=${encodeURIComponent(ch)}`;
+    outputArr.push(link);
+  });
+  finalLinkOutput.value = outputArr.join('\n');
+  showToast(`成功生成 ${outputArr.length} 条链接`);
+};
+
+copyLinkBtn.onclick = async function () {
+  if (!finalLinkOutput.value.trim()) { showToast('暂无链接可以复制'); return; }
+  try {
+    await navigator.clipboard.writeText(finalLinkOutput.value);
+    showToast('✅ 链接复制成功');
+  } catch {
+    showToast('复制失败，请手动复制');
+  }
+};
+
+clearLinkBtn.onclick = function () {
+  baseUrlInput.value = '';
+  chCodeListInput.value = '';
+  finalLinkOutput.value = '';
+  addRefCheck.checked = false;
+  showToast('已清空');
+};
+
+/* ====== 新手专区工具逻辑（独立命名空间 ns_） ====== */
+(function initNewbieTool(){
+  const STORAGE_KEY = "ns_newuser_activities_v4_cn";
+  const USER_CH_KEY = "ns_newuser_user_ch_v1";
+  const DEFAULT_CH = "newuserpage";
+
+  // ====== 关键修复：兼容 crypto.randomUUID 不存在导致按钮全失效 ======
+  function nsSafeUUID() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    // fallback
+    return "id_" + Date.now().toString(16) + "_" + Math.random().toString(16).slice(2);
+  }
+
+  const DEFAULT_ACTIVITIES = [
+    { id: nsSafeUUID(), category: "newbie",   rank: "S", title: "BTC 行情正热，新人现在交易，55U 直接拿！", desc: "", time: "活动时间：2026 年 8 月 20 日 19:30－2026 年 9 月 11 日 23:59:59", url: "https://bingx.com/zh-cn/activity/general/0181169572", btnStyle: "primary" },
+    { id: nsSafeUUID(), category: "newbie",   rank: "B", title: "BingX 福利中心", desc: "完成任务领取奖励，新老用户均可参加", time: "活动时间：长期有效", url: "https://bingx.com/zh-cn/rewards", btnStyle: "outline" },
+    { id: nsSafeUUID(), category: "newbie",   rank: "B", title: "合约新手保赔", desc: "首笔合约亏损可获赔偿，最高赔付 100 USDT", time: "活动时间：长期有效", url: "https://bingx.com/zh-cn/rewards/trade-futures-protection", btnStyle: "outline" },
+    { id: nsSafeUUID(), category: "newbie",   rank: "C", title: "跟单新手专属福利", desc: "新用户首次跟单享手续费折扣", time: "活动时间：长期有效", url: "https://bingx.com/zh-cn/activity/general/2772075078", btnStyle: "outline" },
+    { id: nsSafeUUID(), category: "allUsers", rank: "S", title: "积分狂欢季", desc: "完成交易任务赚取积分，兑换丰厚奖品", time: "活动时间：长期有效", url: "https://bingx.com/zh-cn/activity/pointsActivity/3981574686", btnStyle: "primary" },
+    { id: nsSafeUUID(), category: "allUsers", rank: "S", title: "王者擂台赛", desc: "AI 智能交易竞赛，与全球交易者一较高下", time: "活动时间：长期有效", url: "https://bingx.com/zh-cn/activity/aibattle", btnStyle: "primary" }
+  ];
+
+  function safeText(v) { return (v ?? "").toString(); }
+
+  function loadActivities() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULT_ACTIVITIES);
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error("Invalid data");
+      return parsed;
+    } catch {
+      return structuredClone(DEFAULT_ACTIVITIES);
+    }
+  }
+  function saveActivities() { localStorage.setItem(STORAGE_KEY, JSON.stringify(nsState.activities)); }
+
+  function loadUserCh() {
+    const v = (localStorage.getItem(USER_CH_KEY) || "").trim();
+    return v || DEFAULT_CH;
+  }
+  function saveUserCh(v) { localStorage.setItem(USER_CH_KEY, (v || "").trim()); }
+
+  const rankOrder = { S: 0, A: 1, B: 2, C: 3 };
+
+  function ensureChAndEmptyRef(anyUrl, chValue) {
+    const base = safeText(anyUrl).trim();
+    const ch = safeText(chValue).trim() || DEFAULT_CH;
+    if (!base) return "";
+
+    try {
+      const u = new URL(base);
+      u.searchParams.set("ch", ch);
+      if (!u.searchParams.has("ref")) u.searchParams.set("ref", "");
+      return u.toString();
+    } catch {
+      let out = base;
+      if (/[?&]ch=/.test(out)) out = out.replace(/([?&]ch=)[^&]*/i, `$1${encodeURIComponent(ch)}`);
+      else out += (out.includes("?") ? "&" : "?") + "ch=" + encodeURIComponent(ch);
+      if (!/[?&]ref=/.test(out)) out += (out.includes("?") ? "&" : "?") + "ref=";
+      return out;
+    }
+  }
+
+  function escapeHtml(str) {
+    return safeText(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+  function escapeAttr(str) { return escapeHtml(str).replaceAll("`", "&#096;"); }
+
+  function getRankTagClass(rank) {
+    if (rank === "S") return "ai-tag-s";
+    if (rank === "A") return "ai-tag-a";
+    if (rank === "B") return "ai-tag-b";
+    return "ai-tag-c";
+  }
+  function isEmphasisCard(rank) { return rank === "S" || rank === "A"; }
+  function getCategoryLabel(cat) { return cat === "newbie" ? "新手专区" : "新老用户均可参加"; }
+  function getBtnClass(btnStyle) { return btnStyle === "primary" ? "ai-btn-primary" : "ai-btn-outline"; }
+
+  function downloadTextFile(filename, content, mime="text/html;charset=utf-8") {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+
+  const nsEls = {
+    search: document.getElementById("ns_search"),
+    filterCategory: document.getElementById("ns_filterCategory"),
+    sortBy: document.getElementById("ns_sortBy"),
+    activityList: document.getElementById("ns_activityList"),
+    countPill: document.getElementById("ns_countPill"),
+    gridNewbie: document.getElementById("ns_gridNewbie"),
+    gridAllUsers: document.getElementById("ns_gridAllUsers"),
+    category: document.getElementById("ns_category"),
+    rank: document.getElementById("ns_rank"),
+    btnStyle: document.getElementById("ns_btnStyle"),
+    title: document.getElementById("ns_title"),
+    time: document.getElementById("ns_time"),
+    desc: document.getElementById("ns_desc"),
+    url: document.getElementById("ns_url"),
+    btnAdd: document.getElementById("ns_btnAdd"),
+    btnSave: document.getElementById("ns_btnSave"),
+    btnDuplicate: document.getElementById("ns_btnDuplicate"),
+    btnDelete: document.getElementById("ns_btnDelete"),
+    btnReset: document.getElementById("ns_btnReset"),
+    btnExportHtml: document.getElementById("ns_btnExportHtml"),
+    btnCopyHtml: document.getElementById("ns_btnCopyHtml"),
+    userChInput: document.getElementById("ns_userChInput"),
+    btnUserApplyCh: document.getElementById("ns_btnUserApplyCh"),
+    btnUserResetCh: document.getElementById("ns_btnUserResetCh"),
+    userChStatus: document.getElementById("ns_userChStatus"),
+  };
+
+  const nsState = {
+    activities: loadActivities(),
+    selectedId: null,
+    userCh: loadUserCh(),
+  };
+
+  function getFilteredSortedActivities() {
+    const q = safeText(nsEls.search.value).trim().toLowerCase();
+    const cat = nsEls.filterCategory.value;
+    let arr = [...nsState.activities];
+
+    if (cat !== "all") arr = arr.filter(a => a.category === cat);
+
+    if (q) {
+      arr = arr.filter(a => {
+        const hay = [a.title, a.desc, a.time, a.url, getCategoryLabel(a.category), a.rank].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    const sortBy = nsEls.sortBy.value;
+    const byRankThenTitle = (a, b) => (rankOrder[a.rank] - rankOrder[b.rank]) || (a.title || "").localeCompare(b.title || "", "zh-CN");
+    const byTitle = (a, b) => (a.title || "").localeCompare(b.title || "", "zh-CN");
+    const byTime = (a, b) => safeText(a.time).localeCompare(safeText(b.time), "zh-CN");
+    const byCategoryThenRank = (a, b) => (a.category.localeCompare(b.category)) || (rankOrder[a.rank] - rankOrder[b.rank]) || (a.title || "").localeCompare(b.title || "", "zh-CN");
+
+    if (sortBy === "rankThenTitle") arr.sort(byRankThenTitle);
+    if (sortBy === "title") arr.sort(byTitle);
+    if (sortBy === "time") arr.sort(byTime);
+    if (sortBy === "categoryThenRank") arr.sort(byCategoryThenRank);
+    return arr;
+  }
+
+  function renderList() {
+    const items = getFilteredSortedActivities();
+    nsEls.countPill.textContent = `共 ${items.length} 条`;
+
+    nsEls.activityList.innerHTML = items.map(a => {
+      const active = a.id === nsState.selectedId ? "active" : "";
+      return `
+        <div class="list-item ${active}" data-id="${a.id}">
+          <div class="list-top">
+            <div class="list-title">${escapeHtml(a.title || "(未命名活动)")}</div>
+            <span class="ai-tag ${getRankTagClass(a.rank)}">${escapeHtml(a.rank)}级</span>
+          </div>
+          <div class="list-sub">${escapeHtml(getCategoryLabel(a.category))} · ${escapeHtml(a.time || "（未填写时间）")}</div>
+        </div>
+      `;
+    }).join("");
+
+    [...nsEls.activityList.querySelectorAll('.list-item')].forEach(node => {
+      node.addEventListener('click', () => selectActivity(node.getAttribute('data-id')));
+    });
+  }
+
+  function renderCardHtml(a) {
+    const emphasis = isEmphasisCard(a.rank);
+    const cardClass = emphasis ? "ai-card-s" : "ai-card";
+    const titleClass = emphasis ? "ai-card-title-s" : "ai-card-title";
+    const finalUrl = ensureChAndEmptyRef(a.url, nsState.userCh);
+    const descHtml = a.desc ? `<p class="ai-card-desc">${escapeHtml(a.desc)}</p>` : "";
+    const timeHtml = a.time ? `<p class="ai-card-time">${escapeHtml(a.time)}</p>` : "";
+    const urlHtml = finalUrl ? `
+      <div class="ai-url-wrap">
+        <p class="ai-url-label">活动网址</p>
+        <p class="ai-url-text">${escapeHtml(finalUrl)}</p>
+      </div>` : "";
+
+    const btnLabel = finalUrl ? "前往活动" : "未填写网址";
+    const btnDisabledAttr = finalUrl ? "" : "aria-disabled='true'";
+    const btnHref = finalUrl ? `href="${escapeAttr(finalUrl)}"` : `href="javascript:void(0)"`;
+
+    return `
+      <div class="${cardClass}">
+        <span class="ai-tag ${getRankTagClass(a.rank)}">${escapeHtml(a.rank)}级</span>
+        <h3 class="${titleClass}">${escapeHtml(a.title || "(未命名活动)")}</h3>
+        ${descHtml}
+        ${timeHtml}
+        ${urlHtml}
+        <div class="ai-card-footer">
+          <a ${btnHref} target="_blank" rel="noopener noreferrer" class="ai-btn ${getBtnClass(a.btnStyle)}" ${btnDisabledAttr}>
+            <span>${escapeHtml(btnLabel)}</span>
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCards() {
+    const newbie = nsState.activities
+      .filter(a => a.category === "newbie")
+      .sort((a,b) => (rankOrder[a.rank] - rankOrder[b.rank]) || (a.title||"").localeCompare(b.title||"", "zh-CN"));
+
+    const allUsers = nsState.activities
+      .filter(a => a.category === "allUsers")
+      .sort((a,b) => (rankOrder[a.rank] - rankOrder[b.rank]) || (a.title||"").localeCompare(b.title||"", "zh-CN"));
+
+    nsEls.gridNewbie.innerHTML = newbie.map(renderCardHtml).join("");
+    nsEls.gridAllUsers.innerHTML = allUsers.map(renderCardHtml).join("");
+  }
+
+  function updateChStatus() {
+    nsEls.userChStatus.textContent = `当前 ch：${nsState.userCh || DEFAULT_CH}`;
+    nsEls.userChInput.value = nsState.userCh || DEFAULT_CH;
+  }
+
+  function renderAll() {
+    renderList();
+    renderCards();
+    updateChStatus();
+  }
+
+  function selectActivity(id) {
+    const a = nsState.activities.find(x => x.id === id);
+    if (!a) return;
+    nsState.selectedId = id;
+    nsEls.category.value = a.category;
+    nsEls.rank.value = a.rank;
+    nsEls.btnStyle.value = a.btnStyle || (a.rank === "S" ? "primary" : "outline");
+    nsEls.title.value = a.title || "";
+    nsEls.time.value = a.time || "";
+    nsEls.desc.value = a.desc || "";
+    nsEls.url.value = a.url || "";
+    renderList();
+  }
+
+  function getFormValue() {
+    return {
+      category: nsEls.category.value,
+      rank: nsEls.rank.value,
+      btnStyle: nsEls.btnStyle.value,
+      title: (nsEls.title.value || "").trim(),
+      time: (nsEls.time.value || "").trim(),
+      desc: (nsEls.desc.value || "").trim(),
+      url: (nsEls.url.value || "").trim(),
+    };
+  }
+
+  function validateForm(v) {
+    if (!v.title) return "请填写标题。";
+    if (v.url && !/^https?:\/\//i.test(v.url)) return "活动网址需以 http:// 或 https:// 开头。";
+    return null;
+  }
+
+  function generateStaticExportHtml() {
+    const styleText = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
+    const newbie = nsState.activities
+      .filter(a => a.category === "newbie")
+      .sort((a,b) => (rankOrder[a.rank] - rankOrder[b.rank]) || (a.title||"").localeCompare(b.title||"", "zh-CN"))
+      .map(renderCardHtml).join("");
+
+    const allUsers = nsState.activities
+      .filter(a => a.category === "allUsers")
+      .sort((a,b) => (rankOrder[a.rank] - rankOrder[b.rank]) || (a.title||"").localeCompare(b.title||"", "zh-CN"))
+      .map(renderCardHtml).join("");
+
+    return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>新手专区</title>
+<style>${styleText}</style>
+</head>
+<body class="ns-root">
+<section class="ai-section">
+  <div class="ai-container">
+    <h2 class="ai-section-title">新手专区</h2>
+    <div class="ai-grid">${newbie}</div>
+  </div>
+</section>
+<section class="ai-section">
+  <div class="ai-container">
+    <h2 class="ai-section-title">新老用户均可参加</h2>
+    <div class="ai-grid">${allUsers}</div>
+  </div>
+</section>
+<section class="ai-section">
+  <div class="ai-container">
+    <h2 class="ai-section-title">分级说明</h2>
+    <div class="ai-rating-card">
+      <div class="ai-rating-item">
+        <div class="ai-rating-dot-s"></div>
+        <p class="ai-rating-label"><strong style="color:#0F5FFE;">S级</strong> <span>— 平台主推活动，奖励丰厚，强烈推荐参加</span></p>
+      </div>
+      <div class="ai-rating-item">
+        <div class="ai-rating-dot-a"></div>
+        <p class="ai-rating-label"><strong style="color:#A855F7;">A级</strong> <span>— 高价值活动，奖励可观，建议参加</span></p>
+      </div>
+      <div class="ai-rating-item">
+        <div class="ai-rating-dot-b"></div>
+        <p class="ai-rating-label"><strong style="color:#4ECDC4;">B级</strong> <span>— 常规福利活动，适合日常参与</span></p>
+      </div>
+      <div class="ai-rating-item">
+        <div class="ai-rating-dot-c"></div>
+        <p class="ai-rating-label"><strong style="color:#FF8C42;">C级</strong> <span>— 基础活动，门槛低易参与</span></p>
+      </div>
+      <p class="ai-rating-note">*活动分级仅供参考，实际奖励以活动页面说明为准。</p>
+      <p class="ai-rating-note">*部分活动可能因活动类型冲突而互斥，请留意弹窗提示。</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>`;
+  }
+
+  // ===== events =====
+  nsEls.btnUserApplyCh.addEventListener('click', () => {
+    const v = (nsEls.userChInput.value || '').trim() || DEFAULT_CH;
+    nsState.userCh = v;
+    saveUserCh(v);
+    renderCards();
+    updateChStatus();
+  });
+
+  nsEls.btnUserResetCh.addEventListener('click', () => {
+    nsState.userCh = DEFAULT_CH;
+    saveUserCh(DEFAULT_CH);
+    renderCards();
+    updateChStatus();
+  });
+
+  nsEls.btnAdd.addEventListener('click', () => {
+    const newItem = {
+      id: nsSafeUUID(),
+      category: 'newbie',
+      rank: 'B',
+      title: '新活动',
+      desc: '',
+      time: '活动时间：长期有效',
+      url: '',
+      btnStyle: 'outline'
+    };
+    nsState.activities.unshift(newItem);
+    nsState.selectedId = newItem.id;
+    saveActivities();
+    renderAll();
+    selectActivity(newItem.id);
+  });
+
+  nsEls.btnSave.addEventListener('click', () => {
+    if (!nsState.selectedId) { alert('请先在左侧选择一条活动，或点击“新增活动”。'); return; }
+    const v = getFormValue();
+    const err = validateForm(v);
+    if (err) { alert(err); return; }
+    const idx = nsState.activities.findIndex(x => x.id === nsState.selectedId);
+    if (idx === -1) return;
+    nsState.activities[idx] = { ...nsState.activities[idx], ...v };
+    saveActivities();
+    renderAll();
+    selectActivity(nsState.selectedId);
+  });
+
+  nsEls.btnDelete.addEventListener('click', () => {
+    if (!nsState.selectedId) { alert('尚未选择活动。'); return; }
+    const a = nsState.activities.find(x => x.id === nsState.selectedId);
+    if (!a) return;
+    if (!confirm(`确定删除「${a.title}」？`)) return;
+    nsState.activities = nsState.activities.filter(x => x.id !== nsState.selectedId);
+    nsState.selectedId = nsState.activities[0]?.id || null;
+    saveActivities();
+    renderAll();
+    if (nsState.selectedId) selectActivity(nsState.selectedId);
+  });
+
+  nsEls.btnDuplicate.addEventListener('click', () => {
+    if (!nsState.selectedId) { alert('尚未选择活动。'); return; }
+    const a = nsState.activities.find(x => x.id === nsState.selectedId);
+    if (!a) return;
+    const copy = { ...a, id: nsSafeUUID(), title: a.title + '（副本）' };
+    nsState.activities.unshift(copy);
+    nsState.selectedId = copy.id;
+    saveActivities();
+    renderAll();
+    selectActivity(copy.id);
+  });
+
+  nsEls.btnReset.addEventListener('click', () => {
+    if (!confirm('确定重置为默认数据？你当前的编辑会被覆盖。')) return;
+    nsState.activities = structuredClone(DEFAULT_ACTIVITIES);
+    nsState.selectedId = nsState.activities[0]?.id || null;
+    saveActivities();
+    renderAll();
+    if (nsState.selectedId) selectActivity(nsState.selectedId);
+  });
+
+  nsEls.btnExportHtml.addEventListener('click', () => {
+    const html = generateStaticExportHtml();
+    downloadTextFile('新手专区_导出.html', html);
+  });
+
+  nsEls.btnCopyHtml.addEventListener('click', async () => {
+    const html = generateStaticExportHtml();
+    try {
+      await navigator.clipboard.writeText(html);
+      alert('已复制 HTML 代码到剪贴板。');
+    } catch {
+      prompt('复制以下 HTML 代码：', html);
+    }
+  });
+
+  ['input','change'].forEach(evt => {
+    nsEls.search.addEventListener(evt, renderList);
+    nsEls.filterCategory.addEventListener(evt, renderList);
+    nsEls.sortBy.addEventListener(evt, renderList);
+  });
+
+  // init
+  nsState.selectedId = nsState.activities[0]?.id || null;
+  renderAll();
+  if (nsState.selectedId) selectActivity(nsState.selectedId);
+})();
+  </script>
+</body>
+</html>
